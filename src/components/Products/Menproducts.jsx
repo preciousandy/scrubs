@@ -9,6 +9,7 @@ const PRODUCTS_CHUNK_SIZE = 5;
 const MenProducts = ({ addToCart, cart, showAll = false }) => {
     const [selectedImg, setSelectedImg] = useState(null);
     const [itemsToShow, setItemsToShow] = useState(PRODUCTS_CHUNK_SIZE);
+    const [hoveredId, setHoveredId] = useState(null);
 
     const displayedProducts = showAll
         ? MEN_SCRUBS
@@ -40,6 +41,7 @@ const MenProducts = ({ addToCart, cart, showAll = false }) => {
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 place-items-center gap-5">
                     {displayedProducts.map((data) => {
                         const inCart = cart.some((item) => item.id === data.id);
+                        const isHovered = hoveredId === data.id;
                         return (
                             <div
                                 key={data.id}
@@ -49,10 +51,12 @@ const MenProducts = ({ addToCart, cart, showAll = false }) => {
                             >
                                 {/* 🖼️ Click image to open full view */}
                                 <img
-                                    src={data.img}
-                                    alt={data.title}
-                                    className="h-[220px] w-[150px] object-cover rounded-md cursor-pointer hover:scale-105 transition-transform"
-                                    onClick={() => setSelectedImg(data.img)}
+                                    src={isHovered && data.hoverImg ? data.hoverImg : data.img}
+                                        alt={data.title}
+                                        className="h-[220px] w-[150px] object-cover cursor-pointer hover:scale-105 transition-all duration-300"
+                                        onClick={() => setSelectedImg(isHovered && data.hoverImg ? data.hoverImg : data.img)}
+                                        onMouseEnter={() => setHoveredId(data.id)}
+                                        onMouseLeave={() => setHoveredId(null)}
                                 />
 
                                 <h3 className="font-semibold text-center">{data.title}</h3>

@@ -67,10 +67,10 @@ const Footer = () => {
                       {/* *** THIS IS THE FIX ***
                           Wrap the title in the <Link> component
                           and use link.link for the 'to' prop.
-                          The class names from the <li> are moved here for styling. 
+                          The class names from the <li> are moved here for styling.
                       */}
-                      <Link 
-                        to={link.link} 
+                      <Link
+                        to={link.link}
                         className="hover:text-primary duration-300" // Optional: add specific link styling here
                       >
                         {link.title}
@@ -104,11 +104,11 @@ const Footer = () => {
                 {/* PHONE NUMBER */}
                     <div className="flex items-center gap-3 mt-3">
                       <FaMobileAlt />
-                      <a 
+                      <a
                         href="tel:+91123456789" // The functional dial link
-                        className="text-gray-200 hover:text-primary duration-300" 
+                        className="text-gray-200 hover:text-primary duration-300"
                       >
-                        +91 123456789 
+                        +91 123456789
                       </a>
                     </div>
 

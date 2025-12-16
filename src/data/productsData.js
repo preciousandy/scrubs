@@ -45,7 +45,7 @@ import TImg3 from "../assets/extras/outfit13.png";
 
 // --- MEN'S SCRUBS (IDs 1 - 9) ---
 export const MEN_SCRUBS = [
-  { id: 1, img: Img1, title: "Men Scrub 1", category: "men", rating: 5.0, price: 9.99, color: "Plain black", aosDelay: "0" },
+  { id: 1, img: Img1, hoverImg:Img2, title: "Men Scrub 1", category: "men", rating: 5.0, price: 9.99, color: "Plain black", aosDelay: "0" },
   { id: 2, img: Img2, title: "Men Scrub 2", category: "men", rating: 4.5, price: 7.0, color: "Blue", aosDelay: "200" },
   { id: 3, img: Img3, title: "Men Scrub 3", category: "men", rating: 4.7, price: 11.5, color: "Sky blue", aosDelay: "400" },
   { id: 4, img: Img4, title: "Men Scrub 4", category: "men", rating: 4.4, price: 13.99, color: "Empress teal", aosDelay: "600" },
