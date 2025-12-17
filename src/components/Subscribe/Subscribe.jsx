@@ -1,7 +1,7 @@
 import React from "react";
 import Banner from "../../assets/website/orange-pattern.jpg";
-import { form } from "framer-motion/client";
-import { useNavigate } from "react-router-dom";
+// import { form } from "framer-motion/client";
+// import { useNavigate } from "react-router-dom";
 
 const BannerImg = {
   backgroundImage: `url(${Banner})`,
@@ -19,7 +19,7 @@ const Subscribe = () => {
       className="mb-20 bg-gray-100 text-gray-700"
       style={BannerImg}
     >
-      <form action="https://formsubmit.co/enyielvis7@gmail.com" method="POST">
+      <form action="https://formsubmit.co/hisandherssrubs@gmail.com" method="POST">
       <div className="container backdrop-blur-sm py-10">
         <div className="space-y-6 max-w-xl mx-auto">
           <h1 className="text-2xl !text-center sm:text-left sm:text-4xl font-semibold">

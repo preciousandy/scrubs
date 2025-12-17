@@ -115,3 +115,5 @@ export const TOP_TRENDING_STYLES = [
       "A classic and flattering design that remains the top-selling style.",
   },
 ];
+
+export const ALL_PRODUCTS = [...MEN_SCRUBS, ...WOMEN_SCRUBS, ...TOP_TRENDING_STYLES];
