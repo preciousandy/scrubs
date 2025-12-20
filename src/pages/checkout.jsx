@@ -169,7 +169,7 @@ const CheckoutPage = ({ cart, setCart }) => {
           {paymentMethod === "paypal" && (
             <PayPalScriptProvider
               options={{
-                "client-id": "AfyD_3Ke-F26-73wbJnTGpZ3ix6JlVzYPT8p-56dyzyg-nAVZjXZ6ToUpMPBFNZgxQa_v1ErHF-CB3cB",
+                "client-id": "AbBXAUwMFH-ISFQByCrrZ9V7_N8r41mEMj1WhOQDKDo8nKPFHIno3gPYXNFTlg2v7FHgrj1oShO9Tg2",
                 currency: "USD"
               }}
             >

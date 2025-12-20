@@ -34,6 +34,11 @@ const ProductDetail = ({ addToCart }) => {
           ← Back to collection
         </button>
 
+        <div className="">
+          <h2 className="flex justify-center text-bold text-xl font-bold pb-20"> View Products Styles and Details </h2>
+          <p> Here is the product details, so you can see all the information about the product. </p>
+        </div>
+
         <div className="grid md:grid-cols-2 gap-12">
           {/* Left: Photos */}
           <div>
