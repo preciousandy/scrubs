@@ -3,8 +3,8 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FaStar } from "react-icons/fa6";
 
-const API_BASE_URL = "http://scrub.test/product/api";
-const IMAGE_BASE_URL = "http://scrub.test/uploads/"; 
+const API_BASE_URL = "https://api.hisandhers-scrubs.com/product/api";
+const IMAGE_BASE_URL = "https://api.hisandhers-scrubs.com/uploads/"; 
 const PRODUCTS_PER_PAGE = 8;
 
 const MenProducts = ({ addToCart, cart, showAll = false }) => {
