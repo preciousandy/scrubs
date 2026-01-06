@@ -3,8 +3,9 @@ import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { IoClose } from "react-icons/io5";
 
-const API_BASE_URL = "http://scrub.test/api";
-const IMAGE_BASE_URL = "http://scrub.test/uploads/";
+const API_BASE_URL = "https://api.hisandhers-scrubs.com/api";
+const IMAGE_BASE_URL = "https://api.hisandhers-scrubs.com/uploads/";
+
 
 const ProductDetail = ({ addToCart }) => {
   const { id } = useParams();
