@@ -9,7 +9,10 @@ const CheckoutPage = ({ cart, setCart }) => {
   const [wireTransferFile, setWireTransferFile] = useState(null);
   const [uploading, setUploading] = useState(false);
 
-  const total = cart.reduce((sum, item) => sum + (item.price || 0), 0);
+  // FIXED: Safe total calculation — prevents toFixed error
+  const total = Number(
+    cart.reduce((sum, item) => sum + (parseFloat(item.price) || 0), 0)
+  );
 
   const handleOrderSuccess = () => {
     setPaymentSuccess(true);
@@ -36,7 +39,7 @@ const CheckoutPage = ({ cart, setCart }) => {
     formData.append("total", total.toFixed(2));
     formData.append("items", JSON.stringify(cart.map(item => ({
       title: item.title || "Product",
-      price: item.price || 0
+      price: parseFloat(item.price) || 0
     }))));
 
     try {
@@ -122,7 +125,7 @@ const CheckoutPage = ({ cart, setCart }) => {
                       </div>
                     </div>
                     <span className="text-gray-700 dark:text-gray-300 font-medium">
-                      ${item.price ? item.price.toFixed(2) : "0.00"}
+                      ${parseFloat(item.price || 0).toFixed(2)}
                     </span>
                   </li>
                 );
@@ -169,7 +172,7 @@ const CheckoutPage = ({ cart, setCart }) => {
           {paymentMethod === "paypal" && (
             <PayPalScriptProvider
               options={{
-                "client-id": "AfyD_3Ke-F26-73wbJnTGpZ3ix6JlVzYPT8p-56dyzyg-nAVZjXZ6ToUpMPBFNZgxQa_v1ErHF-CB3cB",
+                "client-id": "AbBXAUwMFH-ISFQByCrrZ9V7_N8r41mEMj1WhOQDKDo8nKPFHIno3gPYXNFTlg2v7FHgrj1oShO9Tg2",
                 currency: "USD"
               }}
             >

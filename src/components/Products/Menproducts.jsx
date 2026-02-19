@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { FaStar } from "react-icons/fa6";
 
 const API_BASE_URL = "http://scrub.test/product/api";
-const IMAGE_BASE_URL = "http://scrub.test/uploads/"; 
+const IMAGE_BASE_URL = "http://scrub.test/uploads/";
 const PRODUCTS_PER_PAGE = 8;
 
 const MenProducts = ({ addToCart, cart, showAll = false }) => {
@@ -21,7 +21,7 @@ const MenProducts = ({ addToCart, cart, showAll = false }) => {
     const fetchProducts = async () => {
       try {
         setLoading(true);
-      
+
         //const category = encodeURIComponent("Men's Scrubs");
        const response = await fetch(
   `${API_BASE_URL}?page=${currentPage}&per_page=${PRODUCTS_PER_PAGE}&category_id=1`
@@ -29,7 +29,7 @@ const MenProducts = ({ addToCart, cart, showAll = false }) => {
         const data = await response.json();
 
         if (data.status === "success") {
-          
+
           setProducts(prev => (currentPage === 1 ? data.data.products : [...prev, ...data.data.products]));
           setPagination(data.data.pagination);
           setError(null);
@@ -64,19 +64,19 @@ const MenProducts = ({ addToCart, cart, showAll = false }) => {
   return (
     <div id="menproducts" className="mt-14 mb-12 relative">
       <div className="container">
-      
+
         <div className="text-center mb-10 max-w-[600px] mx-auto">
           <p data-aos="fade-up" className="text-sm text-primary">Top Selling Men's Scrubs</p>
           <h1 data-aos="fade-up" className="text-3xl font-bold">Men's Scrubs</h1>
         </div>
 
-    
+
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5 place-items-center">
           {products.map((data) => {
             const inCart = cart.some((item) => item.product_id === data.product_id);
             const isHovered = hoveredId === data.product_id;
-            
-            
+
+
             const mainImg = data.product_image_1 ? `${IMAGE_BASE_URL}${data.product_image_1}` : "";
             const hoverImg = data.product_image_2 ? `${IMAGE_BASE_URL}${data.product_image_2}` : mainImg;
 
@@ -86,7 +86,7 @@ const MenProducts = ({ addToCart, cart, showAll = false }) => {
                 className="w-full space-y-3 bg-white dark:bg-gray-800 p-3 rounded-xl shadow hover:shadow-lg transition-all"
                 data-aos="fade-up"
               >
-                
+
                 <div className="relative overflow-hidden rounded-md group">
                   <img
                     src={isHovered ? hoverImg : mainImg}
@@ -98,11 +98,11 @@ const MenProducts = ({ addToCart, cart, showAll = false }) => {
                   />
                 </div>
 
-             
+
                 <Link to={`/product/${data.product_id}`} className="block text-center">
                   <h3 className="font-semibold line-clamp-1">{data.product_title}</h3>
                   <p className="text-xs text-gray-500 uppercase">{data.product_size || "Standard Fit"}</p>
-                  
+
                   <div className="flex items-center justify-center gap-1 my-1">
                     <FaStar className="text-yellow-400 text-sm" />
                     <span className="text-sm">4.5</span>
@@ -138,7 +138,7 @@ const MenProducts = ({ addToCart, cart, showAll = false }) => {
           })}
         </div>
 
- 
+
         {!showAll && pagination?.has_next && (
           <div className="text-center mt-10">
             <button
@@ -152,7 +152,7 @@ const MenProducts = ({ addToCart, cart, showAll = false }) => {
         )}
       </div>
 
-     
+
       {selectedImg && (
         <div className="fixed inset-0 bg-black/90 z-[100] flex items-center justify-center p-4" onClick={() => setSelectedImg(null)}>
           <button className="absolute top-5 right-5 text-white text-4xl">&times;</button>
