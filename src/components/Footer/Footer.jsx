@@ -108,7 +108,7 @@ const Footer = () => {
                         href="tel:+91123456789" // The functional dial link
                         className="text-gray-200 hover:text-primary duration-300"
                       >
-                        +91 123456789
+                        +1 7089261008
                       </a>
                     </div>
 
