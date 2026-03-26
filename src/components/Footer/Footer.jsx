@@ -8,6 +8,7 @@ import {
   FaLinkedin,
   FaLocationArrow,
   FaMobileAlt,
+  FaWhatsapp,
 } from "react-icons/fa";
 
 const BannerImg = {
@@ -85,6 +86,9 @@ const Footer = () => {
 
             <div>
               <div className="flex items-center gap-3 mt-6">
+                <a href="https://wa.me/17089261008" target="_blank" rel="noopener noreferrer">
+                  <FaWhatsapp className="text-3xl" />
+                </a>
                 <a href="#">
                   <FaInstagram className="text-3xl" />
                 </a>
