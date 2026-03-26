@@ -43,7 +43,7 @@ const CheckoutPage = ({ cart, setCart }) => {
     }))));
 
     try {
-      const response = await fetch("http://localhost/projects/Scrubs/backend/controllers/send_wire_proof_email.php", {
+      const response = await fetch("https://api.hisandhers-scrubs.com/backend/controllers/send_wire_proof_email.php", {
         method: "POST",
         body: formData
       });

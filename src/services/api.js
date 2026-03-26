@@ -1,5 +1,5 @@
 // src/services/api.js
-const API_URL = "http://localhost/projects/scrubs_updated/api.js";
+const API_URL = "https://api.hisandhers-scrubs.com/projects/scrubs_updated/api.js";
 
 export const getProducts = async (category = null) => {
   try {
